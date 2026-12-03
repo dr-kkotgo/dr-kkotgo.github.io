@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소아 응급 · 체중별 약물 용량 | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --fg: #1f2328;
+    --muted: #656d76;
+    --line: #e5e7eb;
+    --head: #f1f3f5;
+    --accent: #0b6e7f;
+    --accent-soft: #dff0f2;
+    --dose: #0a4f5c;
+    --flag: #c62828;
+    --flag-soft: #fde8e8;
+    --warn: #8a5a00;
+    --warn-soft: #fff3d6;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 15px; line-height: 1.55; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  .top { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 12px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+
+  header.bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar .wrap { padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; }
+  .bar h1 { font-size: 18px; margin: 0; flex-basis: 100%; }
+  .field { display: flex; flex-direction: column; gap: 2px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  .inputbox { display: flex; align-items: baseline; gap: 6px; border: 2px solid var(--accent); border-radius: 8px; padding: 4px 10px; background: var(--surface); }
+  .inputbox.secondary { border-color: var(--line); }
+  .inputbox input { width: 5.5ch; border: 0; background: transparent; color: var(--fg); font: 700 26px var(--mono); outline: none; }
+  .inputbox.secondary input { font-size: 20px; width: 4.5ch; }
+  .inputbox:focus-within { box-shadow: 0 0 0 3px var(--accent-soft); }
+  .inputbox span { color: var(--muted); font-size: 14px; }
+  .fluid { display: flex; gap: 20px; flex-wrap: wrap; }
+  .fluid div { display: flex; flex-direction: column; }
+  .fluid b { font: 600 20px var(--mono); color: var(--dose); }
+  .fluid small { font-size: 12px; color: var(--muted); }
+
+  main.wrap { padding-top: 20px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .notice { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  .notice.err { background: var(--flag-soft); color: var(--flag); }
+
+  section h2 { font-size: 16px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  section h2::before { content: ""; width: 4px; height: 16px; background: var(--main); border-radius: 2px; }
+  .tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--head); font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.drug b { display: block; font-weight: 600; }
+  td.drug .rate { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+  td.dose { white-space: nowrap; }
+  td.dose b { font: 600 20px var(--mono); color: var(--dose); }
+  td.dose span { color: var(--muted); margin-left: 3px; }
+  td.dose .capnote { font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 1px 6px; margin-top: 3px; width: fit-content; }
+  td.dose.blocked b { color: var(--muted); text-decoration: line-through; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--head); white-space: nowrap; }
+  .tag.red { background: var(--flag-soft); color: var(--flag); font-weight: 600; }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+  td.memo { font-size: 13px; color: var(--muted); max-width: 320px; }
+  .legend { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+  @media (max-width: 680px) {
+    .inputbox input { font-size: 22px; }
+    .fluid b { font-size: 17px; }
+    .tablebox { overflow-x: visible; }
+    table { min-width: 0; }
+    thead { display: none; }
+    table, tbody, td { display: block; }
+    tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child { border-bottom: 0; }
+    td { border: 0; padding: 0; min-width: 0; }
+    td.drug { grid-column: 1; grid-row: 1; }
+    td.dose { grid-column: 2; grid-row: 1; text-align: right; }
+    td.dose .capnote { margin-left: auto; }
+    td.cond, td.memo { grid-column: 1 / -1; }
+    td.cond:has(.tags:empty), td.memo:empty { display: none; }
+    td.memo { max-width: none; }
+    td.dose b { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header class="bar">
+  <div class="wrap">
+    <h1>소아 응급 · 체중별 약물 용량</h1>
+    <div class="field">
+      <label for="wt">몸무게</label>
+      <div class="inputbox"><input id="wt" type="number" inputmode="decimal" min="0" step="0.1" value="25"><span>kg</span></div>
+    </div>
+    <div class="field">
+      <label for="age">나이 (선택)</label>
+      <div class="inputbox secondary"><input id="age" type="number" inputmode="numeric" min="0" step="1" placeholder="–"><span>개월</span></div>
+    </div>
+    <div class="fluid">
+      <div><small>유지 수액 (4-2-1)</small><b id="fluidHr">–</b></div>
+      <div><small>24시간 총량</small><b id="fluidDay">–</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="notice"></div>
+  <div id="sections"></div>
+  <div class="legend">
+    <span><span class="tag red">빨간 태그</span> 주로 쓰는 적응증</span>
+    <span><span class="tag warn">노란 태그</span> 나이·몸무게 조건 확인 필요</span>
+  </div>
+  <footer>
+    교육용 계산표입니다. 1회 최대 용량은 일반적인 소아·성인 참고치이며, 계산값이 이를 넘으면 상한으로 바꾸고 "상한 적용"이라고 표시합니다.
+    Ketamine은 상한을 넣지 않았습니다. 실제 처방 전에는 반드시 원내 프로토콜과 약제 설명서로 확인하세요.
+    환자 개인정보를 포함하지 않습니다.
+  </footer>
+</main>
+
+<script>
+// rate = kg당 용량, unit = 결과 단위, max = 1회 최대 용량
+const GROUPS = [
+  { title: "경련하는 경우", items: [
+    { name: "Lorazepam IV", rate: 0.1, unit: "mg", max: 4, tags: ["처음"] },
+    { name: "Lorazepam IV", rate: 0.1, unit: "mg", max: 4, tags: ["5분 후 지속 시"] },
+    { name: "Levetiracetam IV", rate: 40, unit: "mg", max: 3000, tags: ["BZD 2번 후 지속"], memo: "NS 100 ml에 희석하여 15분간 IV" },
+    { name: "Fosphenytoin IV", rate: 20, unit: "mg", max: 1500, tags: ["BZD 2번 후 지속"], memo: "NS 100 ml에 희석하여 15분간 IV" },
+    { name: "Phenobarbital IV", rate: 20, unit: "mg", max: 1000, tags: ["BZD 2번 후 지속"], memo: "NS 100 ml에 희석하여 15분간 IV" },
+  ]},
+  { title: "열나거나 통증이 있는 경우", items: [
+    { name: "Dexibuprofen 시럽 (ml)", rate: 0.5, unit: "ml", max: 25, memo: "12 mg/ml 시럽 기준 · 0.5 ml/kg" },
+    { name: "Dexibuprofen (mg)", rate: 6, unit: "mg", max: 300, memo: "6 mg/kg" },
+    { name: "Acetaminophen 시럽 (ml)", rate: 0.5, unit: "ml", max: 31, memo: "32 mg/ml 시럽 기준 · 0.5 ml/kg" },
+    { name: "Acetaminophen (mg)", rate: 15, unit: "mg", max: 1000, memo: "15 mg/kg" },
+    { name: "Ketorolac IV", rate: 0.5, unit: "mg", max: 30, minAgeMonths: 24, ageLabel: "2세 초과" },
+    { name: "Acetaminophen IV", rate: 15, unit: "mg", max: 1000, minWeight: 33, weightLabel: "33 kg 이상 소아" },
+  ]},
+  { title: "Croup · 천식 · 두드러기", items: [
+    { name: "Methylprednisolone IV", rate: 1, unit: "mg", max: 60, tags: ["Croup", "!천식"], memo: "중간 작용" },
+    { name: "Methylprednisolone IV", rate: 0.5, unit: "mg", max: 60, tags: ["!두드러기"], memo: "중간 작용" },
+    { name: "Dexamethasone", rate: 0.6, unit: "mg", max: 16, tags: ["!Croup", "천식"], memo: "장시간 작용" },
+    { name: "Dexamethasone", rate: 0.3, unit: "mg", max: 16, tags: ["두드러기"], memo: "장시간 작용" },
+  ]},
+  { title: "토하는 경우", items: [
+    { name: "Ondansetron IV", rate: 0.1, unit: "mg", max: 4, minAgeMonths: 12, ageLabel: "12개월 이상", memo: "IV 0.1–0.15 mg/kg" },
+  ]},
+  { title: "진정이 필요한 경우", items: [
+    { name: "Ketamine IM", rate: 4, unit: "mg" },
+    { name: "Ketamine IV", rate: 2, unit: "mg" },
+  ]},
+  { title: "항생제", items: [
+    { name: "Amoxicillin/clavulanate IV", rate: 30, unit: "mg", max: 1200 },
+  ]},
+];
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => String(Math.round(n * 100) / 100);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function maintenanceRate(kg) {
+  // Holliday-Segar 4-2-1 (ml/hr)
+  if (kg <= 10) return kg * 4;
+  if (kg <= 20) return 40 + (kg - 10) * 2;
+  return 60 + (kg - 20);
+}
+
+function render() {
+  const kg = parseFloat($("wt").value);
+  const ageRaw = $("age").value.trim();
+  const age = ageRaw === "" ? null : parseFloat(ageRaw);
+  const ok = isFinite(kg) && kg > 0 && kg <= 150;
+
+  const notice = $("notice");
+  if (!ok) {
+    notice.className = "notice err";
+    notice.textContent = "몸무게를 0보다 크고 150 kg 이하로 입력하세요.";
+  } else if ($("wt").dataset.touched !== "1") {
+    notice.className = "notice";
+    notice.textContent = "예시로 25 kg이 들어 있어요. 환아 몸무게로 바꿔 입력하세요.";
+  } else {
+    notice.className = "notice";
+    notice.textContent = kg + " kg 기준으로 계산했습니다.";
+  }
+
+  const hr = ok ? maintenanceRate(kg) : null;
+  $("fluidHr").textContent = ok ? fmt(hr) + " ml/hr" : "–";
+  $("fluidDay").textContent = ok ? fmt(hr * 24) + " ml/day" : "–";
+
+  $("sections").innerHTML = GROUPS.map((g) => `
+    <section>
+      <h2>${esc(g.title)}</h2>
+      <div class="tablebox"><table>
+        <thead><tr><th>약물 · kg당 용량</th><th>계산 용량</th><th>적응증 · 조건</th><th>비고</th></tr></thead>
+        <tbody>${g.items.map((d) => row(d, ok ? kg : null, age)).join("")}</tbody>
+      </table></div>
+    </section>`).join("");
+}
+
+function row(d, kg, age) {
+  const tags = (d.tags || []).map((t) => t.startsWith("!")
+    ? `<span class="tag red">${esc(t.slice(1))}</span>`
+    : `<span class="tag">${esc(t)}</span>`);
+  let blocked = false;
+  if (d.minAgeMonths != null) {
+    const under = age != null && age < d.minAgeMonths;
+    if (under) blocked = true;
+    tags.push(`<span class="tag warn">${esc(d.ageLabel)}${under ? " · 해당 안 됨" : ""}</span>`);
+  }
+  if (d.minWeight != null) {
+    const under = kg != null && kg < d.minWeight;
+    if (under) blocked = true;
+    tags.push(`<span class="tag warn">${esc(d.weightLabel)}${under ? " · 체중 미달" : ""}</span>`);
+  }
+  const raw = kg == null ? null : d.rate * kg;
+  const capped = raw != null && d.max != null && raw > d.max;
+  const dose = raw == null ? "–" : fmt(capped ? d.max : raw);
+  const maxText = d.max != null ? ` · 최대 ${fmt(d.max)} ${d.unit}` : " · 상한 없음";
+  return `<tr>
+    <td class="drug"><b>${esc(d.name)}</b><span class="rate">${fmt(d.rate)} ${d.unit}/kg${maxText}</span></td>
+    <td class="dose${blocked ? " blocked" : ""}"><b>${dose}</b><span>${d.unit}</span>${capped ? `<div class="capnote">상한 적용 · 계산값 ${fmt(raw)} ${d.unit}</div>` : ""}</td>
+    <td class="cond"><div class="tags">${tags.join("")}</div></td>
+    <td class="memo">${esc(d.memo || "")}</td>
+  </tr>`;
+}
+
+$("wt").addEventListener("input", () => { $("wt").dataset.touched = "1"; render(); });
+$("age").addEventListener("input", render);
+render();
+</script>
+
+</body>
+</html>
