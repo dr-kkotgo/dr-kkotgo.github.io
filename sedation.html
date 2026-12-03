@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지속 진정 · 근이완 계산기 | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f; --main-soft: #fbeaec;
+    --ink: #1f2328; --gray: #656d76; --line: #e5e7eb; --bg: #f7f7f8;
+    --accent: #0b6e7f; --accent-soft: #dff0f2; --dose: #0a4f5c;
+    --warn: #8a5a00; --warn-soft: #fff3d6;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 15px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 12px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+  header { background: var(--main); color: #fff; padding: 32px 0 26px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; opacity: .92; font-size: 14.5px; }
+  main { padding: 20px 0 40px; display: flex; flex-direction: column; gap: 18px; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2::before { content: ""; width: 4px; height: 16px; background: var(--main); border-radius: 2px; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  .presets button:hover { border-color: var(--accent); }
+  .presets button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mix { margin-top: 12px; font-size: 14px; color: var(--gray); }
+  .mix b { color: var(--ink); }
+
+  .form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .field label { display: block; font-size: 12.5px; color: var(--gray); margin-bottom: 4px; }
+  .inbox { display: flex; align-items: baseline; gap: 6px; border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; }
+  .inbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .inbox input { width: 100%; min-width: 0; border: 0; outline: none; font: 700 20px var(--mono); background: transparent; color: var(--ink); }
+  .inbox span { color: var(--gray); font-size: 13.5px; white-space: nowrap; }
+  select { width: 100%; font-family: inherit; font-size: 15px; font-weight: 600; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .field.dim { opacity: .45; }
+
+  .result { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .big { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; }
+  .big small, .sub small { display: block; font-size: 12.5px; color: var(--gray); }
+  .big b { font: 700 32px var(--mono); color: var(--dose); }
+  .big span { color: var(--gray); margin-left: 4px; }
+  .sub { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .sub b { font: 700 22px var(--mono); }
+  .alert { margin-top: 12px; font-size: 14px; color: var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 10px 12px; display: none; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--mono); font-size: 15px; }
+  th { font-family: inherit; font-size: 12.5px; color: var(--gray); background: #fafafa; }
+  th:first-child, td:first-child { text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  tr.cur td { background: var(--accent-soft); font-weight: 700; }
+
+  .ref h3 { font-size: 15px; margin: 14px 0 6px; color: var(--accent); }
+  .ref h3:first-of-type { margin-top: 0; }
+  .ref ul { margin: 0; padding-left: 20px; }
+  .ref li { margin: 3px 0; }
+  .ref .bolus { margin-top: 12px; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
+  .ref .bolus b { font-family: var(--mono); font-size: 18px; color: var(--dose); }
+
+  .rev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+  footer { font-size: 13px; color: var(--gray); border-top: 1px solid var(--line); padding: 16px 0 36px; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header>
+  <div class="wrap">
+    <h1>지속 진정 · 근이완 계산기</h1>
+    <p>약물을 고르고 몸무게와 목표 용량을 넣으면 주입 속도(ml/hr)가 나옵니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="card">
+    <h2>1. 약물 선택</h2>
+    <div class="presets" id="presets"></div>
+    <div class="mix" id="mix"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 입력</h2>
+    <div class="form">
+      <div class="field" id="wtField">
+        <label for="wt">몸무게</label>
+        <div class="inbox"><input id="wt" type="number" inputmode="decimal" min="0" step="0.1" value="60"><span>kg</span></div>
+      </div>
+      <div class="field">
+        <label for="amt">약물 총량</label>
+        <div class="inbox"><input id="amt" type="number" inputmode="decimal" min="0" step="any"><span id="amtUnit">mg</span></div>
+      </div>
+      <div class="field">
+        <label for="vol">희석 수액량</label>
+        <div class="inbox"><input id="vol" type="number" inputmode="decimal" min="0" step="any"><span>ml</span></div>
+      </div>
+      <div class="field">
+        <label for="dose">목표 용량</label>
+        <div class="inbox"><input id="dose" type="number" inputmode="decimal" min="0" step="any"></div>
+      </div>
+      <div class="field">
+        <label for="unit">용량 단위</label>
+        <select id="unit"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. 결과</h2>
+    <div class="result">
+      <div class="big"><small>주입 속도</small><b id="rate">–</b><span>ml/hr</span></div>
+      <div class="sub"><small>농도</small><b id="conc">–</b></div>
+      <div class="sub"><small>한 병이 버티는 시간</small><b id="last">–</b></div>
+    </div>
+    <div class="alert" id="alert"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. 용량별 주입 속도표</h2>
+    <table>
+      <thead><tr><th id="tUnit">용량</th><th>ml/hr</th></tr></thead>
+      <tbody id="steps"></tbody>
+    </table>
+  </div>
+
+  <div class="card ref">
+    <h2 id="refTitle">5. 참고 기준</h2>
+    <div id="ref"></div>
+  </div>
+
+  <div class="card">
+    <h2>6. 거꾸로 계산 — 지금 속도는 몇 용량?</h2>
+    <div class="rev">
+      <div class="field">
+        <label for="curRate">현재 주입 속도</label>
+        <div class="inbox"><input id="curRate" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 10"><span>ml/hr</span></div>
+      </div>
+      <div class="sub"><small>현재 용량</small><b id="curDose">–</b></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    교육용 계산기입니다. 농도는 약물 부피를 더하지 않고 수액량으로 계산합니다. 기본 희석과 참고 범위는 사전 설정 기준이며, 다른 희석을 쓰면 약물 총량과 수액량을 바꿔 입력하세요. 진정 깊이(RASS 등)와 통증 점수를 보며 조절하고, 투여 전 반드시 약제 설명서와 원내 프로토콜로 확인하세요. 환자 개인정보를 포함하지 않습니다.
+  </div>
+</footer>
+
+<script>
+// ============ 약물 기본값 (숫자만 바꾸면 됩니다) ============
+// amt: 약물 총량, amtUnit: "mg" 또는 "mcg", vol: 희석 수액(ml), mix: 화면에 보일 혼합법
+// unit: 처음 고를 용량 단위, dose: 처음 넣을 용량, bolus: 부하 용량(kg당 또는 고정)
+// byUnit: 단위별 [참고 범위, 증량표 용량, 범위 벗어날 때 안내]
+// start: 화면에 보일 권장 시작 용량
+const PRESETS = [
+  { name: "Midazolam", amt: 50, amtUnit: "mg", vol: 500, mix: "50 mg / 500 ml",
+    unit: "mg/kg/hr", dose: 0.02, start: "부하 2–5 mg, 지속 12 ml/hr (60 kg 기준)",
+    bolus: [{ label: "부하", fixed: "2–5 mg" }],
+    byUnit: {
+      "mg/kg/hr": { range: [0.01, 0.1], steps: [0.01, 0.02, 0.03, 0.05, 0.075, 0.1],
+                    over: "참고 범위(0.01–0.1 mg/kg/hr)를 벗어났습니다. 용량을 다시 확인하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 0.01–0.1 mg/kg/hr</li>
+      <li>권장 시작: 부하 2–5 mg, 지속 12 ml/hr (60 kg에서 0.02 mg/kg/hr)</li>
+      <li>장기 사용 시 축적되어 깨어나는 데 오래 걸릴 수 있음(특히 신기능 저하, 고령, 비만)</li></ul>` },
+
+  { name: "Fentanyl", amt: 5000, amtUnit: "mcg", vol: 500, mix: "5,000 mcg / 500 ml",
+    unit: "mcg/kg/hr", dose: 1, start: "부하 1.5 mcg/kg, 지속 6 ml/hr (60 kg 기준)",
+    bolus: [{ label: "부하", lo: 1.5, hi: 1.5, unit: "mcg" }],
+    byUnit: {
+      "mcg/kg/hr": { range: [0.7, 10], steps: [0.7, 1, 1.5, 2, 3, 5, 7.5, 10],
+                     over: "참고 범위(0.7–10 mcg/kg/hr)를 벗어났습니다. 용량을 다시 확인하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 0.7–10 mcg/kg/hr</li>
+      <li>권장 시작: 부하 1.5 mcg/kg, 지속 6 ml/hr (60 kg에서 1 mcg/kg/hr)</li>
+      <li>진통 우선 진정(analgosedation)의 기본 약물</li>
+      <li>장기 투여 시 지방 조직에 축적, 빠른 고용량 주사 시 흉벽 강직 주의</li></ul>` },
+
+  { name: "Remifentanil", amt: 15, amtUnit: "mg", vol: 250, mix: "15 mg / 250 ml",
+    unit: "mcg/kg/min", dose: 0.1, start: "부하 1.5 mcg/kg, 지속 6 ml/hr (60 kg 기준)",
+    bolus: [{ label: "부하", lo: 1.5, hi: 1.5, unit: "mcg" }],
+    byUnit: {
+      "mcg/kg/min": { range: [0.008, 0.25], steps: [0.008, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25],
+                      over: "참고 범위(0.008–0.25 mcg/kg/min)를 벗어났습니다. 용량을 다시 확인하세요." },
+      "mcg/kg/hr":  { range: [0.5, 15], steps: [0.5, 1.5, 3, 6, 9, 12, 15],
+                      over: "참고 범위(0.5–15 mcg/kg/hr)를 벗어났습니다. 용량을 다시 확인하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 0.008–0.25 mcg/kg/min</li>
+      <li>권장 시작: 부하 1.5 mcg/kg, 지속 6 ml/hr (60 kg에서 0.1 mcg/kg/min)</li>
+      <li>작용 시간이 매우 짧아 중단하면 수 분 안에 효과가 사라짐 → 끄기 전 다른 진통제 준비</li></ul>` },
+
+  { name: "Dexmedetomidine (Precedex)", amt: 400, amtUnit: "mcg", vol: 100, mix: "400 mcg / 100 ml",
+    unit: "mcg/kg/hr", dose: 0.2, start: "부하 없이 지속 3 ml/hr (60 kg 기준)",
+    byUnit: {
+      "mcg/kg/hr": { range: [0.2, 1.5], steps: [0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5],
+                     over: "참고 범위(0.2–1.5 mcg/kg/hr)를 벗어났습니다. 용량을 다시 확인하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 0.2–1.5 mcg/kg/hr</li>
+      <li>권장 시작: 부하 없이 지속 3 ml/hr (60 kg에서 0.2 mcg/kg/hr)</li>
+      <li>저혈압·서맥에 주의, 호흡 억제가 적어 깨어 있는 진정에 유리</li></ul>` },
+
+  { name: "Propofol", amt: 1000, amtUnit: "mg", vol: 50, mix: "1,000 mg / 50 ml",
+    unit: "mcg/kg/min", dose: 5, start: "지속 0.9 ml/hr (60 kg 기준), 5분마다 5 mcg/kg/min 증량",
+    byUnit: {
+      "mcg/kg/min": { range: [5, 50], steps: [5, 10, 15, 20, 25, 30, 40, 50],
+                      over: "참고 범위(5–50 mcg/kg/min)를 넘었습니다. 고용량·장기 사용 시 PRIS 위험에 주의하세요." },
+      "mg/kg/hr":   { range: [0.3, 3], steps: [0.3, 0.6, 0.9, 1.2, 1.8, 2.4, 3],
+                      over: "참고 범위(0.3–3 mg/kg/hr)를 넘었습니다. 고용량·장기 사용 시 PRIS 위험에 주의하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 5–50 mcg/kg/min (= 0.3–3 mg/kg/hr)</li>
+      <li>권장 시작: 지속 0.9 ml/hr (60 kg에서 5 mcg/kg/min), <b>5분마다 5 mcg/kg/min씩 증량</b></li>
+      <li>저혈압, 고중성지방혈증(지질 열량 포함), 췌장염 확인</li>
+      <li>고용량·장기 사용 시 propofol 주입 증후군(PRIS: 산증, 횡문근융해, 부정맥) 주의</li></ul>` },
+
+  { name: "Vecuronium", amt: 200, amtUnit: "mg", vol: 500, mix: "200 mg / 500 ml",
+    unit: "mcg/kg/min", dose: 1, start: "부하 0.08 mg/kg, 지속 9 ml/hr (60 kg 기준)",
+    bolus: [{ label: "부하", lo: 0.08, hi: 0.08, unit: "mg" }],
+    byUnit: {
+      "mcg/kg/min": { range: [0.8, 1.7], steps: [0.8, 1, 1.2, 1.4, 1.7],
+                      over: "참고 범위(0.8–1.7 mcg/kg/min)를 벗어났습니다. TOF로 깊이를 확인하세요." },
+    },
+    ref: `
+      <ul><li>참고 범위: 0.8–1.7 mcg/kg/min</li>
+      <li>권장 시작: 부하 0.08 mg/kg, 지속 9 ml/hr (60 kg에서 1 mcg/kg/min)</li>
+      <li><b>근이완 전 충분한 진통·진정이 먼저</b> — 근이완제는 의식을 없애지 않음</li>
+      <li>TOF(사연속 자극)로 깊이 확인, 눈 보호·체위 관리</li>
+      <li>장기 사용 시 ICU 획득 근력약화, 스테로이드 병용 시 위험 증가</li></ul>` },
+
+  { name: "직접 입력", amt: null, amtUnit: "mg", vol: null, mix: null,
+    unit: "mg/kg/hr", dose: null, byUnit: {},
+    ref: `<ul><li>약물 총량, 희석 수액량, 목표 용량과 단위를 직접 넣으세요.</li></ul>` },
+];
+
+// 단위별: 기준량(mcg/min)으로 바꾸는 식
+const UNITS = {
+  "mcg/kg/min": { toBase: (d, w) => d * w,             perKg: true },
+  "mcg/kg/hr":  { toBase: (d, w) => d * w / 60,        perKg: true },
+  "mg/kg/hr":   { toBase: (d, w) => d * w * 1000 / 60, perKg: true },
+  "mcg/min":    { toBase: (d) => d,                    perKg: false },
+  "mcg/hr":     { toBase: (d) => d / 60,               perKg: false },
+  "mg/hr":      { toBase: (d) => d * 1000 / 60,        perKg: false },
+};
+
+const $ = (id) => document.getElementById(id);
+const num = (id) => parseFloat($(id).value);
+const fmt = (n, p = 2) => isFinite(n) ? String(Math.round(n * Math.pow(10, p)) / Math.pow(10, p)) : "–";
+const rf = (n) => fmt(n, n < 1 ? 2 : 1); // 1 ml/hr 미만은 소수 둘째 자리까지
+let cur = 0;
+
+function drawPresets() {
+  $("presets").innerHTML = PRESETS.map((p, i) =>
+    `<button type="button" data-i="${i}" class="${i === cur ? "on" : ""}">${p.name}</button>`).join("");
+}
+
+function fillUnits(selected) {
+  const opts = Object.keys(UNITS);
+  $("unit").innerHTML = opts.map((u) => `<option ${u === selected ? "selected" : ""}>${u}</option>`).join("");
+}
+
+function choose(i) {
+  cur = i;
+  const p = PRESETS[i];
+  $("amt").value = p.amt ?? "";
+  $("vol").value = p.vol ?? "";
+  $("dose").value = p.dose ?? "";
+  $("amtUnit").textContent = p.amtUnit;
+  fillUnits(p.unit);
+  $("mix").innerHTML = p.mix ? `사전 설정: <b>${p.mix}</b> · 권장 시작: <b>${p.start}</b>` : "";
+  $("refTitle").textContent = `5. 참고 기준 — ${p.name}`;
+  drawPresets();
+  calc();
+}
+
+function calc() {
+  const p = PRESETS[cur];
+  const amtUnit = $("amtUnit").textContent;
+  const w = num("wt"), amt = num("amt"), vol = num("vol"), dose = num("dose");
+  const unit = $("unit").value;
+  const U = UNITS[unit];
+  const info = p.byUnit[unit];
+  $("wtField").classList.toggle("dim", !U.perKg && !p.bolus);
+
+  const conc = (amt > 0 && vol > 0) ? (amtUnit === "mcg" ? amt : amt * 1000) / vol : NaN;
+  const concLabel = "mcg/ml";
+  $("conc").textContent = !isFinite(conc) ? "–"
+    : conc >= 1000 ? `${fmt(conc / 1000, 3)} mg/ml` : `${fmt(conc, 3)} ${concLabel}`;
+
+  const wOk = !U.perKg || (w > 0 && w <= 300);
+  const rateOf = (d) => (isFinite(conc) && wOk && d >= 0) ? U.toBase(d, w) * 60 / conc : NaN;
+
+  const rate = rateOf(dose);
+  $("rate").textContent = rf(rate);
+  $("last").textContent = (rate > 0 && vol > 0) ? `${fmt(vol / rate, 1)} 시간` : "–";
+
+  const msgs = [];
+  if (U.perKg && !wOk) msgs.push("몸무게를 입력하세요.");
+  if (info && dose > 0) {
+    if (dose > info.range[1]) msgs.push(info.over);
+    else if (dose < info.range[0]) msgs.push(`보통 범위(${info.range[0]}–${info.range[1]} ${unit})보다 낮습니다. 용량을 다시 확인하세요.`);
+  }
+  $("alert").style.display = msgs.length ? "block" : "none";
+  $("alert").textContent = msgs.join(" ");
+
+  $("tUnit").textContent = `용량 (${unit})`;
+  const steps = info ? info.steps : [];
+  $("steps").innerHTML = steps.length
+    ? steps.map((d) => `<tr class="${d === dose ? "cur" : ""}"><td>${d}</td><td>${rf(rateOf(d))}</td></tr>`).join("")
+    : `<tr><td colspan="2" style="text-align:left;color:var(--gray);font-family:inherit">이 단위에는 증량표가 없습니다.</td></tr>`;
+
+  // 참고 기준 + 딜티아젬 볼루스 계산
+  let refHtml = p.ref;
+  if (p.bolus) {
+    const ok = w > 0 && w <= 300;
+    const parts = p.bolus.map((b) => {
+      if (b.fixed) return `${b.label}: <b>${b.fixed}</b>`;
+      const lo = ok ? fmt(w * b.lo, 2) : "–", hi = ok ? fmt(w * b.hi, 2) : "–";
+      return `${b.label} ${b.lo === b.hi ? b.lo : b.lo + "–" + b.hi} ${b.unit}/kg = <b>${b.lo === b.hi ? lo : lo + "–" + hi} ${b.unit}</b>`;
+    });
+    refHtml += `<div class="bolus">${ok ? w : "–"} kg 기준 · ${parts.join(" · ")}</div>`;
+  }
+  $("ref").innerHTML = refHtml;
+
+  const r = num("curRate");
+  if (r > 0 && isFinite(conc) && wOk) {
+    $("curDose").textContent = `${fmt((r * conc / 60) / U.toBase(1, w), 3)} ${unit}`;
+  } else {
+    $("curDose").textContent = "–";
+  }
+}
+
+$("presets").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]");
+  if (b) choose(+b.dataset.i);
+});
+["wt", "amt", "vol", "dose", "unit", "curRate"].forEach((id) => $(id).addEventListener("input", calc));
+choose(0);
+</script>
+
+</body>
+</html>
