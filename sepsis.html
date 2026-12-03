@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>패혈증 · 패혈성 쇼크 | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f;
+    --main-soft: #fbeaec;
+    --ink: #1f2328;
+    --gray: #656d76;
+    --line: #e5e7eb;
+    --bg: #f7f7f8;
+    --blue: #1d4ed8;
+    --blue-soft: #e8efff;
+    --green: #166534;
+    --green-soft: #e7f6ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 14px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+
+  header { background: var(--main); color: #fff; padding: 40px 0 32px; }
+  header .tag { font-size: 13px; opacity: .85; letter-spacing: .05em; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; }
+  header p { margin: 0; opacity: .92; }
+
+  section { padding: 32px 0 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--main); }
+
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin: 4px 0; }
+
+  .grid3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .lv { border-top: 4px solid; }
+  .lv h3 { margin: 0 0 6px; font-size: 16px; }
+  .lv .time { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .lv p { margin: 0; font-size: 14.5px; color: var(--gray); }
+  .lv.red { border-color: var(--main); } .lv.red .time { color: var(--main); }
+  .lv.blue { border-color: var(--blue); } .lv.blue .time { color: var(--blue); }
+  .lv.green { border-color: var(--green); } .lv.green .time { color: var(--green); }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  th { background: #fafafa; color: var(--gray); font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip { background: var(--blue-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .warn { background: var(--main-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .new { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--main); border-radius: 4px; padding: 0 6px; margin-left: 4px; vertical-align: 2px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 2px; color: var(--gray); }
+
+  footer { margin-top: 44px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--gray); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="tag">핵심 프로토콜 · 성인</div>
+    <h1>패혈증 · 패혈성 쇼크</h1>
+    <p>Surviving Sepsis Campaign 2026 기준 요약 · 원내 지침이 있으면 그것을 우선합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 찾아내기 -->
+  <section>
+    <h2>1. 찾아내기 — 선별 도구</h2>
+    <div class="box">
+      <ul>
+        <li>병원 내 선별은 <b>NEWS/NEWS2, MEWS, SIRS</b> 중 하나를 씁니다. <b>qSOFA 단독 선별은 권하지 않습니다.</b> <span class="new">2026</span></li>
+        <li>qSOFA는 예후를 짐작하는 데 참고할 수 있지만, 놓치는 환자가 많아 선별용으로는 부족합니다.</li>
+        <li>패혈증 의심 순간을 <b>시간 0</b>으로 기록하세요. 이후 모든 시간 목표의 기준이 됩니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 항생제 시간 -->
+  <section>
+    <h2>2. 항생제 — 얼마나 확실한가에 따라 시간이 다릅니다</h2>
+    <div class="grid3">
+      <div class="box lv red">
+        <h3>쇼크 또는 패혈증 가능성 높음</h3>
+        <div class="time">즉시 · 1시간 이내</div>
+        <p>패혈성 쇼크(의심 포함), 감염이 거의 확실한 패혈증</p>
+      </div>
+      <div class="box lv blue">
+        <h3>패혈증 가능성 있음 · 쇼크 없음</h3>
+        <div class="time">빠른 감별 후 3시간 이내</div>
+        <p>짧은 시간 안에 원인을 찾고, 여전히 감염이 의심되면 3시간 안에 투여</p>
+      </div>
+      <div class="box lv green">
+        <h3>감염 가능성 낮음 · 쇼크 없음</h3>
+        <div class="time">보류 · 면밀 관찰</div>
+        <p>항생제를 미루고 상태를 자주 다시 평가</p>
+      </div>
+    </div>
+    <p class="tip" style="margin-top:12px;">💡 <b>혈액배양</b>은 가능한 한 빨리, 되도록 항생제 전에 채취합니다. 그러나 배양 때문에 항생제가 늦어져서는 안 됩니다.<br>
+    💡 β-lactam은 부하 용량 후 <b>유지 용량을 지속(연장) 주입</b>하도록 강하게 권고합니다. <span class="new">2026</span></p>
+  </section>
+
+  <!-- 3. 수액 -->
+  <section>
+    <h2>3. 수액 — 주되, 계속 다시 평가하기</h2>
+    <div class="box">
+      <ul>
+        <li>저관류 또는 쇼크: 첫 3시간 동안 <b>정질액 30 mL/kg 이상</b>을 고려하되 환자에 맞춰 조절</li>
+        <li>수액 종류는 <b>정질액</b>, 그중 <b>균형 정질액(하트만, 플라스마라이트 등)</b>을 생리식염수보다 우선</li>
+        <li>단, <b>외상성 뇌손상이 함께 있으면 0.9% 생리식염수</b></li>
+        <li>알부민을 일상적으로 섞지 않습니다</li>
+        <li>수액을 줄 때마다 <b>자주 다시 평가</b>해 부족한 것도, 넘치는 것도 막습니다</li>
+        <li>급성 소생기가 끝나면 이뇨제 등으로 <b>적극적 수분 제거</b>를 고려 <span class="new">2026</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. 승압제 -->
+  <section>
+    <h2>4. 승압제와 혈압 목표</h2>
+    <table>
+      <thead><tr><th>항목</th><th>권고</th></tr></thead>
+      <tbody>
+        <tr><td><b>시작 시점</b></td><td>정질액 볼루스 후에도 저혈압이면 승압제 시작. 매우 불안정하면 수액과 동시에 시작할 수 있음</td></tr>
+        <tr><td><b>1차 약물</b></td><td><b>노르에피네프린</b></td></tr>
+        <tr><td><b>2차 약물</b></td><td>노르에피네프린 용량이 계속 오르면 <b>바소프레신 추가</b></td></tr>
+        <tr><td><b>말초 정맥</b></td><td>중심정맥관을 기다리지 말고 <b>말초로 먼저 시작</b> <span class="new">2026</span></td></tr>
+        <tr><td><b>MAP 목표</b></td><td>초기 <b>65 mmHg</b>. <b>65세 이상은 60–65 mmHg</b> 범위 <span class="new">2026</span></td></tr>
+        <tr><td><b>스테로이드</b></td><td>패혈성 쇼크에서 정맥 스테로이드 사용 제안 (용량은 원내 프로토콜)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. 관류 지표 -->
+  <section>
+    <h2>5. 소생이 잘 되고 있는지 보는 지표</h2>
+    <div class="box">
+      <ul>
+        <li><b>젖산</b>: 패혈증이 의심되면 측정하고, 높으면 <b>반복 측정</b>해 추세를 봅니다</li>
+        <li><b>모세혈관 재충혈 시간(CRT)</b>: 다른 관류 지표와 함께 보조적으로 활용</li>
+        <li>소변량, 의식 상태, 피부 얼룩(mottling)도 함께 봅니다</li>
+      </ul>
+    </div>
+    <p class="warn" style="margin-top:12px;">⚠️ 젖산이 높다고 해서 <b>자동으로 수액을 더 주지 마세요.</b> 젖산은 저관류 말고도 여러 이유로 오릅니다. 수액 반응성과 환자 상태를 함께 보고 결정합니다.</p>
+  </section>
+
+  <!-- 6. 프로칼시토닌 -->
+  <section>
+    <h2>6. 프로칼시토닌은 어디에 쓰나</h2>
+    <div class="box">
+      <ul>
+        <li><b>항생제 시작</b> 결정: 프로칼시토닌을 기다리지 말고 <b>임상 판단</b>으로</li>
+        <li><b>항생제 중단</b> 결정: 투여 기간이 애매할 때 <b>프로칼시토닌 + 임상 판단</b>을 함께 활용</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. 첫 1시간 체크리스트 -->
+  <section>
+    <h2>7. 응급실 첫 1시간 체크리스트</h2>
+    <div class="box">
+      <ol>
+        <li>선별 양성 → 시간 0 기록, 담당의 호출</li>
+        <li>젖산 측정, 혈액배양 2세트</li>
+        <li>감염 가능성에 따라 항생제 시간 결정 (쇼크면 즉시)</li>
+        <li>저혈압·저관류 → 균형 정질액 볼루스</li>
+        <li>지속 저혈압 → 말초로 노르에피네프린, MAP 65 목표</li>
+        <li>감염원 찾기 (영상검사, 배농·제거가 필요한 병소 확인)</li>
+        <li>재평가: 혈압, CRT, 소변량, 반복 젖산</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. 셀프 체크 -->
+  <section>
+    <h2>8. 셀프 체크 — 눌러서 답 확인</h2>
+    <details>
+      <summary>Q1. 응급실 선별에 qSOFA만 써도 될까?</summary>
+      <p>권하지 않습니다. SSC 2026은 NEWS/NEWS2, MEWS, SIRS 중 하나를 단독 선별 도구로 쓰라고 강하게 권고합니다.</p>
+    </details>
+    <details>
+      <summary>Q2. 열이 나지만 감염인지 애매하고 혈압은 정상이다. 항생제는?</summary>
+      <p>짧은 시간 안에 원인을 빠르게 찾고, 그래도 감염이 의심되면 패혈증을 처음 의심한 시점부터 3시간 이내에 투여합니다.</p>
+    </details>
+    <details>
+      <summary>Q3. 78세 패혈성 쇼크 환자의 초기 MAP 목표는?</summary>
+      <p>60–65 mmHg 범위입니다. 65세 이상에서는 더 높은 목표가 이득이 없다는 근거를 반영했습니다.</p>
+    </details>
+    <details>
+      <summary>Q4. 중심정맥관이 아직 없다. 노르에피네프린은?</summary>
+      <p>말초 정맥으로 먼저 시작합니다. 중심정맥관을 기다리느라 승압제를 늦추지 않습니다. 말초 투여 중에는 혈관외 유출을 자주 확인하세요.</p>
+    </details>
+    <details>
+      <summary>Q5. 외상성 뇌손상이 동반된 패혈증 환자의 수액은?</summary>
+      <p>0.9% 생리식염수를 씁니다. 그 외에는 균형 정질액을 우선합니다.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    참고: Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (Crit Care Med / Intensive Care Med, 2026).<br>
+    교육 목적의 요약이며 환자 개인정보를 포함하지 않습니다. 실제 진료는 원내 최신 지침을 따르세요.
+  </div>
+</footer>
+
+</body>
+</html>
