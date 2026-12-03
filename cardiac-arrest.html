@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심정지 · 소생술 | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f;
+    --main-soft: #fbeaec;
+    --ink: #1f2328;
+    --gray: #656d76;
+    --line: #e5e7eb;
+    --bg: #f7f7f8;
+    --blue: #1d4ed8;
+    --blue-soft: #e8efff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 14px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+
+  header { background: var(--main); color: #fff; padding: 40px 0 32px; }
+  header .tag { font-size: 13px; opacity: .85; letter-spacing: .05em; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; }
+  header p { margin: 0; opacity: .92; }
+
+  section { padding: 32px 0 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--main); }
+
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin: 4px 0; }
+
+  .grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .col h3 { margin: 0 0 8px; font-size: 17px; }
+  .shock h3 { color: var(--main); }
+  .noshock h3 { color: var(--blue); }
+  .shock { border-top: 4px solid var(--main); }
+  .noshock { border-top: 4px solid var(--blue); }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  th { background: #fafafa; color: var(--gray); font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+
+  .ht { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .ht { grid-template-columns: 1fr; } }
+
+  .tip { background: var(--blue-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .warn { background: var(--main-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 2px; color: var(--gray); }
+
+  footer { margin-top: 44px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--gray); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="tag">핵심 프로토콜 · 성인</div>
+    <h1>심정지 · 소생술</h1>
+    <p>2025 AHA 가이드라인 기준 요약 · 원내 지침이 있으면 그것을 우선합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 고품질 CPR -->
+  <section>
+    <h2>1. 고품질 CPR — 모든 것의 바탕</h2>
+    <div class="box">
+      <ul>
+        <li><b>속도</b> 분당 100–120회 · <b>깊이</b> 5–6 cm · 매번 <b>완전 이완</b></li>
+        <li>가슴압박 <b>중단은 최소화</b> (리듬 확인·제세동 전후 10초 이내)</li>
+        <li>전문기도기 없으면 <b>30:2</b>, 전문기도기 확보 후에는 <b>6초에 1회 환기</b> + 압박 지속</li>
+        <li>압박자는 <b>2분마다 교대</b> (리듬 확인 때)</li>
+        <li><b>EtCO₂ &lt; 10 mmHg</b>이면 압박 질부터 점검</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 리듬별 처치 -->
+  <section>
+    <h2>2. 리듬에 따라 갈라지는 두 길</h2>
+    <div class="grid2">
+      <div class="box col shock">
+        <h3>⚡ 제세동 필요 리듬 (VF / 무맥성 VT)</h3>
+        <ol>
+          <li>즉시 <b>제세동</b> (이상성: 제조사 권장 에너지, 모르면 최대)</li>
+          <li>바로 CPR 2분 재개 → 리듬 확인</li>
+          <li>지속되면 다시 제세동 → <b>에피네프린</b> 투여 시작</li>
+          <li>그래도 지속되면 <b>아미오다론</b> 또는 <b>리도카인</b></li>
+        </ol>
+      </div>
+      <div class="box col noshock">
+        <h3>💙 제세동 불필요 리듬 (무수축 / PEA)</h3>
+        <ol>
+          <li>CPR 즉시 시작</li>
+          <li><b>에피네프린은 가능한 한 빨리</b></li>
+          <li>2분마다 리듬 확인</li>
+          <li><b>가역적 원인(H&amp;T)</b> 찾기에 집중</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 약물 -->
+  <section>
+    <h2>3. 핵심 약물</h2>
+    <table>
+      <thead><tr><th>약물</th><th>용량</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td><b>에피네프린</b></td><td>1 mg IV/IO</td><td>3–5분마다 반복</td></tr>
+        <tr><td><b>아미오다론</b></td><td>1차 300 mg → 2차 150 mg</td><td>난치성 VF/무맥성 VT</td></tr>
+        <tr><td><b>리도카인</b></td><td>1차 1–1.5 mg/kg → 2차 0.5–0.75 mg/kg</td><td>아미오다론 대신 사용 가능</td></tr>
+      </tbody>
+    </table>
+    <p class="tip" style="margin-top:12px;">💡 <b>혈관 확보</b>: 성인은 <b>정맥(IV)을 먼저</b> 시도하고, 실패하면 골내(IO)로 갑니다. (2025 개정)</p>
+  </section>
+
+  <!-- 4. H & T -->
+  <section>
+    <h2>4. 가역적 원인 — 5H 5T</h2>
+    <div class="ht">
+      <div class="box">
+        <ul>
+          <li><b>H</b>ypovolemia 저혈량</li>
+          <li><b>H</b>ypoxia 저산소증</li>
+          <li><b>H</b>ydrogen ion 산증</li>
+          <li><b>H</b>ypo-/Hyperkalemia 칼륨 이상</li>
+          <li><b>H</b>ypothermia 저체온</li>
+        </ul>
+      </div>
+      <div class="box">
+        <ul>
+          <li><b>T</b>ension pneumothorax 긴장성 기흉</li>
+          <li><b>T</b>amponade 심장눌림증</li>
+          <li><b>T</b>oxins 중독</li>
+          <li><b>T</b>hrombosis, pulmonary 폐색전증</li>
+          <li><b>T</b>hrombosis, coronary 관상동맥 혈전</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ROSC 후 -->
+  <section>
+    <h2>5. 자발순환 회복(ROSC) 후 처치</h2>
+    <div class="box">
+      <ul>
+        <li><b>산소</b>: SpO₂ 92–98% 유지 (과산소 피하기) · PaCO₂ 35–45 mmHg</li>
+        <li><b>혈압</b>: 수축기 ≥ 90 mmHg, 평균동맥압 ≥ 65 mmHg</li>
+        <li><b>12유도 심전도</b> 즉시 → STEMI면 응급 관상동맥중재술</li>
+        <li><b>체온 조절</b>: 지시에 반응하지 않는 환자는 32–37.5 °C 범위에서 목표를 정해 <b>최소 36시간</b> 유지, 이후에도 발열 방지</li>
+        <li>원인과 소생술 합병증 확인을 위해 <b>CT·심초음파</b> 고려</li>
+      </ul>
+    </div>
+    <p class="warn" style="margin-top:12px;">⚠️ 신경학적 예후 판정은 서두르지 않습니다. 여러 검사를 종합하고, 충분한 시간이 지난 뒤에 판단합니다.</p>
+  </section>
+
+  <!-- 6. 셀프 체크 퀴즈 -->
+  <section>
+    <h2>6. 셀프 체크 — 눌러서 답 확인</h2>
+    <details>
+      <summary>Q1. 무수축 환자에게 에피네프린은 언제 처음 줄까?</summary>
+      <p>가능한 한 빨리 줍니다. 제세동이 필요 없는 리듬에서는 첫 투여를 늦출 이유가 없습니다.</p>
+    </details>
+    <details>
+      <summary>Q2. 전문기도기를 넣은 뒤 환기 횟수는?</summary>
+      <p>6초에 1회(분당 10회)이고, 가슴압박은 멈추지 않고 계속합니다.</p>
+    </details>
+    <details>
+      <summary>Q3. CPR 중 EtCO₂가 8 mmHg로 나온다. 무엇부터 확인할까?</summary>
+      <p>압박의 깊이·속도·이완과 압박자 피로를 확인하고 교대합니다. 10 mmHg 미만은 압박이 충분하지 않다는 신호일 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>Q4. ROSC 후 의식이 없는 환자의 체온 조절 기간은?</summary>
+      <p>32–37.5 °C 사이에서 목표 체온을 정해 최소 36시간 유지합니다(2025 AHA).</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    참고: 2025 American Heart Association Guidelines for CPR and ECC (Part 9 Adult ALS, Part 11 Post-Cardiac Arrest Care).<br>
+    교육 목적의 요약이며 환자 개인정보를 포함하지 않습니다. 실제 진료는 원내 최신 지침을 따르세요.
+  </div>
+</footer>
+
+</body>
+</html>
