@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>급성 뇌졸중 · B star | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f; --main-soft: #fbeaec;
+    --ink: #1f2328; --gray: #656d76; --line: #e5e7eb; --bg: #f7f7f8;
+    --blue: #1d4ed8; --blue-soft: #e8efff;
+    --green: #166534; --green-soft: #e7f6ec;
+    --star: #6d28d9; --star-soft: #f1ebff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 14px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+  header { background: var(--main); color: #fff; padding: 40px 0 32px; }
+  header .tag { font-size: 13px; opacity: .85; letter-spacing: .05em; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; }
+  header p { margin: 0; opacity: .92; }
+
+  section { padding: 32px 0 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--main); }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin: 4px 0; }
+
+  /* B star 흐름도 */
+  .flow { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .step { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--star); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .step b { display: block; font-size: 16px; }
+  .step span { font-size: 14.5px; color: var(--gray); }
+  .step.key { border-color: var(--star); background: var(--star-soft); }
+  .arrow { text-align: center; color: var(--star); font-size: 20px; line-height: 1.4; }
+  .share { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 10px; }
+  .share div { background: #fff; border: 1px solid var(--star); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .share div b { color: var(--star); display: block; font-size: 15px; }
+
+  .grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .col h3 { margin: 0 0 8px; font-size: 17px; }
+  .c-red { border-top: 4px solid var(--main); } .c-red h3 { color: var(--main); }
+  .c-blue { border-top: 4px solid var(--blue); } .c-blue h3 { color: var(--blue); }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  th { background: #fafafa; color: var(--gray); font-size: 14px; }
+  tr:last-child td { border-bottom: none; }
+
+  .tip { background: var(--blue-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .warn { background: var(--main-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .new { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--main); border-radius: 4px; padding: 0 6px; margin-left: 4px; vertical-align: 2px; }
+
+  .calc { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+  .calc label { display: block; font-size: 12.5px; color: var(--gray); margin-bottom: 4px; }
+  .inbox { display: flex; align-items: baseline; gap: 6px; border: 2px solid var(--blue); border-radius: 8px; padding: 4px 10px; background: #fff; }
+  .inbox input { width: 5ch; border: 0; outline: none; font: 700 22px ui-monospace, Consolas, monospace; background: transparent; }
+  .out { background: var(--blue-soft); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+  .out b { font: 700 19px ui-monospace, Consolas, monospace; color: var(--blue); }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 2px; color: var(--gray); }
+  footer { margin-top: 44px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--gray); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="tag">핵심 프로토콜 · 성인</div>
+    <h1>급성 뇌졸중 · B star</h1>
+    <p>원내 B star 활성화 절차 + 2026 AHA/ASA 급성 허혈성 뇌졸중 가이드라인 요약</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. B star -->
+  <section>
+    <h2>1. 우리 병원 B star 활성화 절차</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <div><b>LNT(Last Normal Time) 확인</b><span>증상이 생긴 시각이 아니라 <b>마지막으로 정상이었던 시각</b>입니다. 자고 일어나서 발견했다면 잠들기 전 정상이었던 시각이 LNT입니다.</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step key">
+        <div class="n">2</div>
+        <div><b>LNT 12시간 이내 → B star call</b><span>망설이지 말고 먼저 부릅니다. 혈전용해·혈전제거술 대상인지는 그다음에 판단해도 됩니다.</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><b>당직표 의료진에게 자동 문자 발송</b><span>B star 프로그램이 당직표에 있는 신경외과 등 의료진에게 문자메시지를 보냅니다.</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><b>응급실 환자 목록에 B star 표시</b><span>여러 부서가 같은 화면에서 이 환자가 우선 검사 대상임을 함께 확인합니다.</span>
+          <div class="share">
+            <div><b>영상의학과</b>CT·CTA 우선 촬영과 판독</div>
+            <div><b>진단검사의학과</b>혈액검사 우선 처리</div>
+            <div><b>응급실·신경외과</b>치료 결정과 시술 준비</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tip" style="margin-top:14px;">💡 <b>LNT를 모르면?</b> 보호자·목격자·구급대원에게 "마지막으로 평소와 같았던 때가 언제였나요?"라고 구체적으로 묻습니다. 휴대폰 통화·메시지 기록이 단서가 되기도 합니다.</p>
+  </section>
+
+  <!-- 2. 첫 평가 -->
+  <section>
+    <h2>2. 도착 직후 할 일</h2>
+    <div class="box">
+      <ol>
+        <li><b>혈당 측정</b> — 저혈당은 뇌졸중처럼 보이는 대표적인 질환(mimic)</li>
+        <li><b>NIHSS</b>로 중증도 평가, 마비·실어증 등 <b>장애를 남길 증상인지</b> 확인</li>
+        <li><b>비조영 뇌 CT</b>로 출혈 배제 + <b>CTA</b>로 대혈관 폐색(LVO) 확인</li>
+        <li>항응고제 복용 여부, 최근 수술·출혈·뇌졸중 병력 확인</li>
+        <li>혈압, 정맥로 2개, 체중 확인(혈전용해제 용량 계산)</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. 혈전용해 -->
+  <section>
+    <h2>3. 정맥 혈전용해(IVT)</h2>
+    <div class="grid2">
+      <div class="box col c-red">
+        <h3>LNT 4.5시간 이내</h3>
+        <ul>
+          <li>장애를 남길 증상이면 NIHSS 점수와 관계없이 <b>빠르게 투여</b></li>
+          <li>이 시간대에는 첨단 영상 선별이 필요 없음</li>
+          <li><b>Tenecteplase</b> 또는 <b>Alteplase</b> 모두 가능 <span class="new">2026</span></li>
+        </ul>
+      </div>
+      <div class="box col c-blue">
+        <h3>4.5–9시간 · 발병 시각 불명</h3>
+        <ul>
+          <li><b>관류 영상 불일치(mismatch)</b> 등 첨단 영상 기준을 만족하면 투여 고려</li>
+          <li>자고 일어나 발견한 뇌졸중(wake-up stroke)도 여기에 해당</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:14px;">
+      <div class="calc">
+        <div><label for="wt">체중</label><div class="inbox"><input id="wt" type="number" inputmode="decimal" min="0" step="0.1" value="60"><span>kg</span></div></div>
+        <div class="out">Tenecteplase 0.25 mg/kg (최대 25 mg) = <b id="tnk">–</b> mg 1회 정맥 주사</div>
+        <div class="out">Alteplase 0.9 mg/kg (최대 90 mg) = <b id="tpa">–</b> mg · 10% <b id="tpaB">–</b> mg 1분간, 나머지 <b id="tpaI">–</b> mg 60분간</div>
+      </div>
+    </div>
+    <p class="warn" style="margin-top:12px;">⚠️ Tenecteplase <b>0.4 mg/kg은 쓰지 않습니다.</b> 결과를 개선하지 못하고 해로울 수 있습니다. 장애를 남기지 않는 가벼운 증상이면 혈전용해보다 <b>이중 항혈소판제</b>를 우선합니다.</p>
+  </section>
+
+  <!-- 4. 혈전제거술 -->
+  <section>
+    <h2>4. 혈전제거술(EVT)</h2>
+    <div class="box">
+      <ul>
+        <li>대혈관 폐색(LVO)의 표준 치료. <b>영상으로 선별해 24시간 이내</b>까지 대상이 됩니다</li>
+        <li>경색 범위가 큰 환자(large core)도 영상 기준에 따라 일부 대상으로 확대 <span class="new">2026</span></li>
+        <li><b>기저동맥 폐색</b>: 24시간 이내 + NIHSS 10점 이상이면 강하게 권고 <span class="new">2026</span></li>
+        <li><b>혈전용해제 효과를 보려고 기다리지 않습니다.</b> 대상이면 IVT와 EVT를 빠르게 이어서 진행</li>
+      </ul>
+    </div>
+    <p class="tip" style="margin-top:12px;">💡 B star를 LNT 12시간 기준으로 넓게 부르는 이유: 4.5시간이 지났어도 영상에 따라 혈전용해나 혈전제거술 대상이 될 수 있기 때문입니다.</p>
+  </section>
+
+  <!-- 5. 혈압·혈당 -->
+  <section>
+    <h2>5. 혈압과 혈당</h2>
+    <table>
+      <thead><tr><th>상황</th><th>목표</th></tr></thead>
+      <tbody>
+        <tr><td><b>혈전용해 전</b></td><td>185/110 mmHg 미만으로 낮춘 뒤 투여</td></tr>
+        <tr><td><b>혈전용해 후 24시간</b></td><td>180/105 mmHg 미만 유지</td></tr>
+        <tr><td><b>재관류 후</b></td><td>수축기 140 mmHg 미만의 <b>집중 강하는 하지 않음</b> — 완전 재관류(TICI 3)여도 마찬가지 <span class="new">2026</span></td></tr>
+        <tr><td><b>혈당</b></td><td>저혈당은 즉시 교정. 80–130 mg/dL의 <b>집중 조절은 권하지 않음</b>(이득 없이 저혈당 위험 증가)</td></tr>
+      </tbody>
+    </table>
+    <p class="tip" style="margin-top:12px;">💡 혈압 조절에 쓰는 니카르디핀 주입 속도는 <a href="vasopressor.html">승압제 · 지속주입 계산기</a>에서 계산할 수 있습니다.</p>
+  </section>
+
+  <!-- 6. 셀프 체크 -->
+  <section>
+    <h2>6. 셀프 체크 — 눌러서 답 확인</h2>
+    <details>
+      <summary>Q1. 아침 7시에 편마비로 발견된 환자, 밤 11시에 자러 갈 때는 정상이었다. LNT는?</summary>
+      <p>밤 11시입니다. 발견 시각이 아니라 마지막으로 정상이었던 시각이 LNT입니다. 도착이 오전 8시라면 LNT 9시간이므로 B star 대상입니다.</p>
+    </details>
+    <details>
+      <summary>Q2. LNT 6시간, 혈전용해 대상이 아닐 것 같다. B star를 불러야 할까?</summary>
+      <p>부릅니다. LNT 12시간 이내면 먼저 활성화합니다. 대혈관 폐색이면 혈전제거술 대상일 수 있고, 판단은 영상을 본 뒤에 합니다.</p>
+    </details>
+    <details>
+      <summary>Q3. 70 kg 환자의 tenecteplase 용량은?</summary>
+      <p>0.25 × 70 = 17.5 mg을 1회 정맥 주사합니다. 최대 25 mg(100 kg 이상)입니다.</p>
+    </details>
+    <details>
+      <summary>Q4. 혈압 200/115에서 혈전용해를 하려면?</summary>
+      <p>먼저 185/110 미만으로 낮춘 뒤 투여합니다. 투여 후 24시간은 180/105 미만을 유지합니다.</p>
+    </details>
+    <details>
+      <summary>Q5. 혈전용해 후 혈전제거술 대상이다. 증상이 좋아지는지 30분 지켜볼까?</summary>
+      <p>아닙니다. 혈전용해 효과를 기다리지 않고 혈전제거술을 바로 이어서 진행합니다.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    참고: 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (AHA/ASA, Stroke 2026). B star는 원내 활성화 절차입니다.<br>
+    교육 목적의 요약이며 환자 개인정보를 포함하지 않습니다. 실제 진료는 원내 최신 지침을 따르세요.
+  </div>
+</footer>
+
+<script>
+  const r = (n) => Math.round(n * 10) / 10;
+  function calc() {
+    const w = parseFloat(document.getElementById("wt").value);
+    const ok = w > 0 && w <= 250;
+    const tnk = ok ? Math.min(w * 0.25, 25) : NaN;
+    const tpa = ok ? Math.min(w * 0.9, 90) : NaN;
+    document.getElementById("tnk").textContent = ok ? r(tnk) : "–";
+    document.getElementById("tpa").textContent = ok ? r(tpa) : "–";
+    document.getElementById("tpaB").textContent = ok ? r(tpa * 0.1) : "–";
+    document.getElementById("tpaI").textContent = ok ? r(tpa * 0.9) : "–";
+  }
+  document.getElementById("wt").addEventListener("input", calc);
+  calc();
+</script>
+
+</body>
+</html>
