@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>급성 관상동맥증후군 · C star | 응급의학과 전공의 교육 자료실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --main: #b4232f; --main-soft: #fbeaec;
+    --ink: #1f2328; --gray: #656d76; --line: #e5e7eb; --bg: #f7f7f8;
+    --blue: #1d4ed8; --blue-soft: #e8efff;
+    --amber: #b45309; --amber-soft: #fff4e0;
+    --green: #166534; --green-soft: #e7f6ec;
+    --star: #c2410c; --star-soft: #fff1e8;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top a { display: inline-block; padding: 14px 0; color: var(--main); font-weight: 600; text-decoration: none; }
+  header { background: var(--main); color: #fff; padding: 40px 0 32px; }
+  header .tag { font-size: 13px; opacity: .85; letter-spacing: .05em; }
+  header h1 { margin: 6px 0 8px; font-size: 28px; }
+  header p { margin: 0; opacity: .92; }
+
+  nav.toc { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  nav.toc .wrap { display: flex; gap: 18px; overflow-x: auto; }
+  nav.toc a { padding: 11px 0; white-space: nowrap; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  nav.toc a:hover { color: var(--main); }
+
+  section { padding: 32px 0 0; scroll-margin-top: 50px; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--main); }
+  h3 { font-size: 16.5px; margin: 18px 0 8px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin: 4px 0; }
+
+  /* C star 흐름 */
+  .flow { display: flex; flex-direction: column; }
+  .step { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--star); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .step b { display: block; font-size: 16px; }
+  .step span { font-size: 14.5px; color: var(--gray); }
+  .step.key { border-color: var(--star); background: var(--star-soft); }
+  .arrow { text-align: center; color: var(--star); font-size: 20px; line-height: 1.4; }
+  .pair { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .share { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 10px; }
+  .share div { background: #fff; border: 1px solid var(--star); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .share div b { color: var(--star); display: block; font-size: 15px; }
+
+  /* 비교표 */
+  .tablebox { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  .cmp { min-width: 720px; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: top; }
+  th { background: #fafafa; color: var(--gray); font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+  .cmp th.h1 { color: var(--main); } .cmp th.h2 { color: var(--amber); } .cmp th.h3 { color: #a16207; } .cmp th.h4 { color: var(--green); }
+  .cmp td:first-child { font-weight: 700; white-space: nowrap; background: #fcfcfd; }
+
+  .tip { background: var(--blue-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .warn { background: var(--main-soft); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+  .new { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--main); border-radius: 4px; padding: 0 6px; margin-left: 4px; vertical-align: 2px; }
+
+  /* 용량 계산 */
+  .calcbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 12px; }
+  .calcbar label { display: block; font-size: 12.5px; color: var(--gray); margin-bottom: 4px; }
+  .inbox { display: flex; align-items: baseline; gap: 6px; border: 2px solid var(--blue); border-radius: 8px; padding: 4px 10px; background: #fff; }
+  .inbox input { width: 5ch; border: 0; outline: none; font: 700 22px var(--mono); background: transparent; }
+  .inbox span { color: var(--gray); font-size: 14px; }
+  .drug td:nth-child(2) b { font-family: var(--mono); color: var(--blue); font-size: 16px; }
+  .drug td:first-child { font-weight: 700; white-space: nowrap; }
+  .drug { min-width: 680px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 2px; color: var(--gray); }
+  footer { margin-top: 44px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--gray); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="index.html">← 교육 자료실 처음으로</a></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="tag">핵심 프로토콜 · 성인</div>
+    <h1>급성 관상동맥증후군 · C star</h1>
+    <p>원내 C star 활성화 절차 + 2025 ACC/AHA 급성 관상동맥증후군 가이드라인 요약</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#cstar">C star</a>
+  <a href="#compare">STEMI·NSTEMI·UA·협심증</a>
+  <a href="#time">시간 목표</a>
+  <a href="#meds">약물</a>
+  <a href="#nste">NSTE-ACS</a>
+  <a href="#quiz">셀프 체크</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- 1. C star -->
+  <section id="cstar">
+    <h2>1. 우리 병원 C star 활성화 절차</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <div><b>흉통 환자 도착 → 10분 이내 12유도 심전도</b><span>흉통 또는 허혈 의심 증상이면 접수와 동시에 심전도를 먼저 찍습니다.</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step key">
+        <div class="n">2</div>
+        <div><b>흉통 + 심전도상 STEMI → C star call</b><span>STEMI를 확인하면 바로 C star를 활성화합니다.</span></div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="pair">
+        <div class="step">
+          <div class="n">3</div>
+          <div><b>당직표 의료진에게 자동 문자 발송</b><span>C star 프로그램이 당직표에 있는 심장혈관내과 등 의료진에게 문자메시지를 보냅니다.</span></div>
+        </div>
+        <div class="step key">
+          <div class="n">3</div>
+          <div><b>동시에: 응급의학과 전문의 ↔ 당직 중재 교수 직접 통화</b><span>응급의학과 전문의가 CAG·PCI 담당 교수와 직접 통화해 CAG with PCI를 결정합니다.</span></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><b>응급실 환자 목록에 C star 표시</b><span>여러 부서가 같은 화면에서 이 환자가 우선 검사 대상임을 함께 확인합니다.</span>
+          <div class="share">
+            <div><b>영상의학과</b>흉부 X선 등 필요한 영상 우선 시행</div>
+            <div><b>진단검사의학과</b>트로포닌·응고검사 등 우선 처리</div>
+            <div><b>응급실·심장혈관내과</b>투약, 동의서, 시술실 이동 준비</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tip" style="margin-top:14px;">💡 <b>C star를 기다리는 동안 할 일</b>: 아스피린 씹어 먹이기, P2Y12 억제제·헤파린 투여(교수와 통화로 확정), 정맥로 확보(가능하면 <b>왼팔</b> — 오른쪽 요골동맥은 시술용으로 남겨 둠), 제세동기 패드 부착, 동의서 준비.</p>
+    <p class="warn" style="margin-top:10px;">⚠️ 전형적 ST 상승이 없어도 <b>후벽 심근경색</b>(V1–V3 ST 하강 → V7–V9 확인), <b>새로 생긴 좌각차단 + Sgarbossa 양성</b>, <b>de Winter T파</b>처럼 관상동맥 완전 폐색을 뜻하는 소견이 있습니다. 의심되면 바로 응급의학과 전문의에게 보고하세요.</p>
+  </section>
+
+  <!-- 2. 비교 -->
+  <section id="compare">
+    <h2>2. STEMI · NSTEMI · 불안정 협심증 · 안정 협심증 구별</h2>
+    <div class="tablebox">
+      <table class="cmp">
+        <thead>
+          <tr><th></th><th class="h1">STEMI</th><th class="h2">NSTEMI</th><th class="h3">불안정 협심증 (UA)</th><th class="h4">안정 협심증</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>분류</td><td colspan="3" style="text-align:center;font-weight:600">급성 관상동맥증후군 (ACS)</td><td>만성 관상동맥증후군</td></tr>
+          <tr><td>병태</td><td>혈전으로 관상동맥 <b>완전 폐색</b></td><td>불완전 폐색 → 심근 괴사 있음</td><td>불완전 폐색 → 심근 괴사 없음</td><td>고정된 협착, 수요 증가 때 허혈</td></tr>
+          <tr><td>흉통 양상</td><td>지속적, 대개 20분 이상, 쉬어도 안 풀림</td><td colspan="2">안정 시 통증, 새로 생긴 통증, 점점 잦아지고 심해지는 통증(crescendo)</td><td>운동·스트레스 때 생겨 쉬거나 NTG로 수 분 내 호전, 양상이 일정</td></tr>
+          <tr><td>심전도</td><td><b>연속된 2개 유도에서 ST 상승</b> 또는 STEMI 등가 소견</td><td colspan="2">ST 하강, T파 역위, 또는 <b>정상일 수 있음</b> (반복 촬영 필요)</td><td>평상시 정상인 경우가 많음</td></tr>
+          <tr><td>트로포닌</td><td>상승 (결과를 기다리지 않음)</td><td><b>상승</b> (상승·하강 양상)</td><td><b>정상</b></td><td>정상</td></tr>
+          <tr><td>핵심 치료</td><td><b>즉시 재관류</b>: C star → 일차 PCI</td><td colspan="2">항혈소판제 + 항응고제, 위험도에 따라 침습적 치료 시기 결정</td><td>외래 평가, 위험인자 조절, 약물치료</td></tr>
+          <tr><td>C star</td><td><b>대상</b></td><td colspan="2">대상 아님 → 심장혈관내과 협진 (초고위험이면 즉시 상의)</td><td>대상 아님</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tip" style="margin-top:12px;">💡 고감도 트로포닌 시대에는 트로포닌이 정상인 <b>불안정 협심증 진단이 점점 줄고</b>, 많은 환자가 NSTEMI로 진단됩니다. 첫 트로포닌이 정상이어도 원내 0/1시간 또는 0/2시간 알고리즘에 따라 <b>반복 측정</b>합니다.</p>
+  </section>
+
+  <!-- 3. 시간 목표 -->
+  <section id="time">
+    <h2>3. STEMI 시간 목표</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>구간</th><th>목표</th></tr></thead>
+        <tbody>
+          <tr><td>도착 → 심전도</td><td><b>10분 이내</b></td></tr>
+          <tr><td>첫 의료 접촉(FMC) → 재관류(device)</td><td><b>90분 이내</b> (PCI 가능 병원으로 바로 온 경우)</td></tr>
+          <tr><td>다른 병원에서 전원된 경우</td><td>FMC → device <b>120분 이내</b></td></tr>
+          <tr><td>120분 안에 PCI가 어려울 때</td><td>금기가 없으면 <b>30분 이내 혈전용해제</b> 후 PCI 병원으로 이송</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 약물 -->
+  <section id="meds">
+    <h2>4. 응급실 약물 (PO medication · 헤파린 등)</h2>
+    <div class="box">
+      <div class="calcbar">
+        <div><label for="wt">체중</label><div class="inbox"><input id="wt" type="number" inputmode="decimal" min="0" step="0.1" value="70"><span>kg</span></div></div>
+        <div><label for="age">나이</label><div class="inbox"><input id="age" type="number" inputmode="numeric" min="0" step="1" value="60"><span>세</span></div></div>
+        <div style="font-size:13.5px;color:var(--gray);max-width:320px">체중을 넣으면 헤파린·에녹사파린 용량이, 나이·체중에 따라 프라수그렐 주의 문구가 바뀝니다.</div>
+      </div>
+
+      <h3 style="margin-top:4px">① 항혈소판제 (경구)</h3>
+      <div class="tablebox">
+        <table class="drug">
+          <thead><tr><th>약물</th><th>부하 용량</th><th>유지 용량</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>Aspirin</td><td><b>162–325 mg</b> 씹어서</td><td>75–100 mg 하루 1회</td><td>모든 ACS에 가능한 한 빨리. 장용정은 씹어서 복용</td></tr>
+            <tr><td>Ticagrelor</td><td><b>180 mg</b></td><td>90 mg 하루 2회</td><td>PCI 예정이면 clopidogrel보다 우선. 아스피린 유지 용량은 100 mg 이하로</td></tr>
+            <tr><td>Prasugrel</td><td><b>60 mg</b></td><td id="prasM">10 mg 하루 1회</td><td><b>PCI가 확정된 뒤</b> 투여. <b>뇌졸중·TIA 병력이면 금기</b>. 혈전용해제와 함께 쓰지 않음<div id="prasNote" style="color:var(--main);font-weight:600"></div></td></tr>
+            <tr><td>Clopidogrel</td><td><b>600 mg</b> (PCI)<br><span id="clopLy">혈전용해 시 300 mg</span></td><td>75 mg 하루 1회</td><td>Ticagrelor·Prasugrel을 쓸 수 없을 때, 출혈 위험이 높을 때, 혈전용해제와 함께 쓸 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip" style="margin-top:10px;">💡 Ticagrelor 또는 Prasugrel을 Clopidogrel보다 우선 권고 <span class="new">2025</span>. STEMI에서 P2Y12 억제제 종류와 투여 시점은 <b>C star 통화에서 중재 교수와 함께 확정</b>합니다.</p>
+
+      <h3>② 항응고제 (정맥·피하)</h3>
+      <div class="tablebox">
+        <table class="drug">
+          <thead><tr><th>상황</th><th>용량</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>STEMI · 일차 PCI<br>(UFH)</td><td><b id="ufhP">–</b><br><span style="font-size:13px;color:var(--gray)">70–100 U/kg 정맥 볼루스</span></td><td>GP IIb/IIIa 억제제를 함께 쓰면 50–70 U/kg. 시술 중 ACT로 추가 용량 조절</td></tr>
+            <tr><td>NSTE-ACS<br>(UFH)</td><td>볼루스 <b id="ufhB">–</b><br>지속 <b id="ufhI">–</b></td><td>60 U/kg(최대 4,000 U) → 12 U/kg/hr(최대 1,000 U/hr), aPTT 또는 anti-Xa로 조절</td></tr>
+            <tr><td>NSTE-ACS<br>(Enoxaparin)</td><td><b id="enox">–</b> 피하 12시간마다</td><td>1 mg/kg. <b>CrCl &lt;30 mL/min이면 24시간마다</b>. 투석 환자는 UFH 선호</td></tr>
+            <tr><td>혈전용해제와 함께<br>(UFH)</td><td>볼루스 <b id="ufhF">–</b><br>지속 <b id="ufhFI">–</b></td><td>60 U/kg(최대 4,000 U) → 12 U/kg/hr(최대 1,000 U/hr)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>③ 그 밖의 약물</h3>
+      <div class="tablebox">
+        <table class="drug">
+          <thead><tr><th>약물</th><th>사용</th><th>주의·금기</th></tr></thead>
+          <tbody>
+            <tr><td>Nitroglycerin</td><td>설하 1정, 5분 간격 최대 3회 → 지속되면 정맥 주입</td><td><b>수축기 &lt;90 mmHg, 우심실 경색, 24–48시간 내 PDE5 억제제</b>(sildenafil 24시간, tadalafil 48시간) 복용 시 금기</td></tr>
+            <tr><td>산소</td><td><b>SpO₂ &lt;90%</b>일 때만</td><td>저산소증이 없으면 일상적으로 주지 않음</td></tr>
+            <tr><td>Morphine</td><td>다른 치료에도 조절되지 않는 통증에만</td><td>경구 P2Y12 억제제 흡수를 늦출 수 있음</td></tr>
+            <tr><td>β 차단제 (경구)</td><td>심부전·쇼크 징후가 없으면 24시간 안에 시작</td><td>심부전, 저심박출, 심인성 쇼크 위험, 서맥·고도 방실차단이면 금기. <b>정맥 β 차단제는 쇼크 위험 환자에게 쓰지 않음</b></td></tr>
+            <tr><td>고강도 스타틴</td><td>Atorvastatin 40–80 mg 또는 Rosuvastatin 20–40 mg, 가능한 한 일찍</td><td>모든 ACS 환자에게 권고</td></tr>
+            <tr><td>NSAID</td><td>—</td><td>입원 중 <b>사용하지 않음</b>(아스피린 제외)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NSTE-ACS -->
+  <section id="nste">
+    <h2>5. NSTEMI · 불안정 협심증 — 언제 CAG?</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>위험도</th><th>예시</th><th>침습적 치료 시기</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--main);font-weight:700">초고위험</td><td>혈역학 불안정·심인성 쇼크, 약에 반응 없는 지속 흉통, 심정지·치명적 부정맥, 급성 심부전, 기계적 합병증</td><td><b>즉시 (2시간 이내)</b> — 바로 심장혈관내과와 상의</td></tr>
+          <tr><td style="color:var(--amber);font-weight:700">고위험</td><td>NSTEMI 확진, 역동적 ST-T 변화, GRACE 점수 140 초과</td><td><b>24시간 이내</b> 조기 침습</td></tr>
+          <tr><td style="color:var(--green);font-weight:700">중간·저위험</td><td>위 항목 없음</td><td>중간 위험은 입원 중 침습적 치료, 저위험은 추가 위험 평가 후 선택적 침습도 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tip" style="margin-top:12px;">💡 CAG가 24시간 넘게 걸릴 예정인 NSTE-ACS에서는 미리 Clopidogrel이나 Ticagrelor를 주는 것을 고려할 수 있습니다. Prasugrel은 관상동맥 해부를 확인한 뒤에 씁니다.</p>
+  </section>
+
+  <!-- 6. 셀프 체크 -->
+  <section id="quiz">
+    <h2>6. 셀프 체크 — 눌러서 답 확인</h2>
+    <details>
+      <summary>Q1. 흉통 환자, V2–V4 ST 상승. 트로포닌 결과가 30분 뒤 나온다. 기다릴까?</summary>
+      <p>기다리지 않습니다. 흉통과 심전도상 STEMI면 바로 C star를 활성화하고, 응급의학과 전문의가 중재 교수와 통화해 CAG with PCI를 결정합니다.</p>
+    </details>
+    <details>
+      <summary>Q2. 하벽 STEMI(II, III, aVF) 환자, 혈압 85/50. 니트로글리세린을 줄까?</summary>
+      <p>주지 않습니다. 수축기 90 미만이고 우심실 경색일 가능성이 있습니다. 우측 흉부 유도(V4R)를 찍고 수액으로 전부하를 유지합니다.</p>
+    </details>
+    <details>
+      <summary>Q3. 뇌경색 병력이 있는 STEMI 환자에게 Prasugrel?</summary>
+      <p>금기입니다. 뇌졸중·TIA 병력이 있으면 Prasugrel을 쓰지 않고 Ticagrelor 등 다른 약물을 씁니다.</p>
+    </details>
+    <details>
+      <summary>Q4. 흉통이 있었지만 지금은 없고, 심전도 정상, 첫 트로포닌 정상. 귀가시켜도 될까?</summary>
+      <p>아직 안 됩니다. 원내 고감도 트로포닌 알고리즘에 따라 1–2시간 뒤 다시 측정하고 심전도도 반복합니다. 반복 검사까지 정상이어야 불안정 협심증이나 저위험군으로 판단할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>Q5. SpO₂ 97%인 STEMI 환자에게 산소를 줄까?</summary>
+      <p>주지 않습니다. 산소는 SpO₂ 90% 미만일 때만 줍니다.</p>
+    </details>
+    <details>
+      <summary>Q6. V1–V3에서 ST 하강만 보인다. NSTEMI로 보면 될까?</summary>
+      <p>후벽 STEMI일 수 있습니다. V7–V9를 찍어 ST 상승을 확인하고, 의심되면 바로 응급의학과 전문의에게 보고합니다.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    참고: 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (Circulation / JACC 2025). C star는 원내 활성화 절차입니다.<br>
+    교육 목적의 요약이며 환자 개인정보를 포함하지 않습니다. 약물 종류와 용량은 원내 프로토콜과 시술 담당의 결정을 따르세요.
+  </div>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const n = (v) => Math.round(v).toLocaleString("ko-KR");
+  function calc() {
+    const w = parseFloat($("wt").value), age = parseFloat($("age").value);
+    const ok = w > 0 && w <= 250;
+    $("ufhP").textContent  = ok ? `${n(w * 70)}–${n(w * 100)} U` : "–";
+    $("ufhB").textContent  = ok ? `${n(Math.min(w * 60, 4000))} U` : "–";
+    $("ufhI").textContent  = ok ? `${n(Math.min(w * 12, 1000))} U/hr` : "–";
+    $("ufhF").textContent  = $("ufhB").textContent;
+    $("ufhFI").textContent = $("ufhI").textContent;
+    $("enox").textContent  = ok ? `${Math.round(w)} mg` : "–";
+
+    const notes = [];
+    if (ok && w < 60) notes.push("체중 60 kg 미만 → 유지 5 mg");
+    if (age >= 75) notes.push("75세 이상 → 보통 권하지 않음, 쓴다면 유지 5 mg");
+    $("prasNote").textContent = notes.join(" · ");
+    $("prasM").textContent = notes.length ? "5 mg 하루 1회 (주의)" : "10 mg 하루 1회";
+    $("clopLy").textContent = age > 75 ? "혈전용해 시 75 mg (75세 초과, 부하 없이)" : "혈전용해 시 300 mg";
+  }
+  $("wt").addEventListener("input", calc);
+  $("age").addEventListener("input", calc);
+  calc();
+</script>
+
+</body>
+</html>
